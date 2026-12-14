@@ -227,6 +227,45 @@
   transition: transform .18s ease, box-shadow .18s ease;
 }
 
+.price-callout {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  padding: 18px 20px;
+  border-left: 4px solid var(--yellow);
+  border-radius: 0 12px 12px 0;
+  background: var(--cream);
+}
+
+.price-callout h2,
+.price-callout p {
+  margin: 0;
+}
+
+.price-callout h2 {
+  color: var(--ink);
+  font: 20px/1.3 var(--display);
+}
+
+.price-callout p {
+  color: var(--ink);
+  font: 15px/1.5 var(--sans);
+}
+
+.contact-price-link {
+  font-family: var(--display);
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: left;
+  text-decoration: none;
+  text-shadow: 0 1px 2px rgb(75 0 28 / 55%);
+}
+
+.contact-price-link:hover,
+.contact-price-link:focus-visible {
+  text-decoration: none;
+}
+
 .contact-submit:hover {
   transform: translateY(-2px) rotate(-1deg);
   box-shadow: inset 0 -3px #a8003e, 0 5px 0 #f7b215;

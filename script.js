@@ -25,6 +25,9 @@ if (bookingForm) {
   const phonePrefixInput = bookingForm.querySelector('[name="indicativo"]');
   const phoneInput = bookingForm.querySelector('[name="telefone"]');
   const snackOptions = Array.from(bookingForm.querySelectorAll('[name="lanche"]'));
+  const kidsSnackOptions = snackOptions.filter((option) =>
+    option.value.startsWith("Lanche Infantil ("),
+  );
   const noSnackOption = bookingForm.querySelector('[name="lanche"][value="Não pretendo contratar lanche"]');
   const status = document.querySelector("#form-status");
 
@@ -40,6 +43,12 @@ if (bookingForm) {
 
   snackOptions.forEach((option) => {
     option.addEventListener("change", () => {
+      if (option.checked && kidsSnackOptions.includes(option)) {
+        kidsSnackOptions.forEach((snack) => {
+          if (snack !== option) snack.checked = false;
+        });
+      }
+
       if (option === noSnackOption && option.checked) {
         snackOptions.forEach((snack) => {
           if (snack !== noSnackOption) snack.checked = false;
