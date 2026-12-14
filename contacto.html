@@ -59,7 +59,13 @@
           </div>
           <div class="form-field">
             <label for="booking-phone">Contacto telefónico</label>
-            <input id="booking-phone" name="telefone" type="tel" autocomplete="tel" inputmode="tel" placeholder="Ex.: 912 345 678" required>
+            <div class="phone-input-group">
+              <div class="phone-prefix-field">
+                <span aria-hidden="true">+</span>
+                <input id="phone-prefix" name="indicativo" type="tel" autocomplete="tel-country-code" inputmode="numeric" pattern="[0-9]{1,4}" maxlength="4" placeholder="351" aria-label="Indicativo telefónico, apenas números" title="Introduza apenas números" required>
+              </div>
+              <input id="booking-phone" name="telefone" type="tel" autocomplete="tel-national" inputmode="numeric" pattern="[0-9]{6,15}" maxlength="15" placeholder="912345678" title="Introduza apenas números, sem espaços" required>
+            </div>
           </div>
           <div class="form-field">
             <label for="booking-email">Email</label>
