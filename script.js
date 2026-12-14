@@ -21,8 +21,6 @@ if (toggle && nav) {
 const bookingForm = document.querySelector("#booking-form");
 
 if (bookingForm) {
-  // Configure este endereço com o email de reservas da Aldeia.
-  const contactEmail = "aldeia.coimbra@gmail.com";
   const dateInput = bookingForm.querySelector('[name="data"]');
   const phonePrefixInput = bookingForm.querySelector('[name="indicativo"]');
   const phoneInput = bookingForm.querySelector('[name="telefone"]');
@@ -72,32 +70,31 @@ if (bookingForm) {
     });
   }
 
-  bookingForm.addEventListener("submit", (event) => {
+  bookingForm.addEventListener("submit", async (event) => {
     event.preventDefault();
+    const submitButton = bookingForm.querySelector('[type="submit"]');
+    submitButton.disabled = true;
+    status.textContent = "A enviar o seu pedido...";
 
-    if (!contactEmail) {
-      status.textContent = "O pedido está pronto, mas falta configurar o email de destino da Aldeia para o poder enviar.";
-      return;
+    try {
+      const response = await fetch(bookingForm.action, {
+        method: "POST",
+        body: new FormData(bookingForm),
+        headers: { Accept: "application/json" },
+      });
+
+      if (!response.ok) {
+        throw new Error("O Formspree não aceitou o pedido.");
+      }
+
+      bookingForm.reset();
+      validateSnackSelection();
+      status.textContent = "Pedido enviado com sucesso. Entraremos em contacto consigo.";
+    } catch (error) {
+      status.textContent = "Não foi possível enviar o pedido. Verifique a sua ligação e tente novamente.";
+    } finally {
+      submitButton.disabled = false;
     }
-
-    const fields = new FormData(bookingForm);
-    const date = new Date(`${fields.get("data")}T00:00:00`).toLocaleDateString("pt-PT");
-    const subject = "Pedido de reserva — Aldeia Festa e Arte";
-    const body = [
-      "Olá, gostaria de saber a disponibilidade para a minha festa.",
-      "",
-      `Nome: ${fields.get("nome")}`,
-      `Contacto telefónico: +${fields.get("indicativo")} ${fields.get("telefone")}`,
-      `Nome do aniversariante: ${fields.get("aniversariante")}`,
-      `Data que pretende reservar: ${date}`,
-      `Horário: ${fields.get("horario")}`,
-      `Tipo de festa: ${fields.get("tipo_festa")}`,
-      `Lanche: ${fields.getAll("lanche").join(", ") || "Não indicado"}`,
-      `Decoração: ${fields.get("decoracao")}`,
-      `Extras: ${fields.get("extras") || "Nenhum"}`,
-    ].join("\n");
-
-    window.location.href = `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   });
 }
 
