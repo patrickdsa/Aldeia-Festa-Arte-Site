@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#fffaf2">
     <link rel="icon" type="image/svg+xml" href="assets/imgs/favicon.svg">
     <meta name="description" content="Peça informações sobre a data da sua festa na Aldeia Festa e Arte, em Coimbra.">
-    <title>Entre em contacto — Aldeia Festa e Arte</title>
+    <title>Aldeia Festa e Arte</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="brand-colors.css">
     <link rel="stylesheet" href="contact.css">
@@ -52,7 +52,7 @@
         </div>
 
         <form class="contact-form" id="booking-form" action="https://formspree.io/f/xwlblnod" method="POST">
-          <p class="form-help">Todos os campos são de preenchimento obrigatório. Para os serviços opcionais, selecione a opção de não contratação quando aplicável.</p>
+          <p class="form-help">Preencha os campos obrigatórios. O campo de extras é opcional. Para os serviços opcionais, selecione a opção de não contratação quando aplicável.</p>
           <div class="form-field">
             <label for="booking-name">Nome</label>
             <input id="booking-name" name="nome" type="text" autocomplete="name" placeholder="Como se chama?" required>
@@ -77,11 +77,24 @@
           </div>
           <div class="form-field">
             <label for="booking-date">Data que pretende reservar</label>
-            <input id="booking-date" name="data" type="date" required>
+            <input id="booking-date" name="data" type="date" lang="pt-PT" aria-describedby="booking-date-format" required>
+            <small class="form-field-hint" id="booking-date-format">Formato: dd/mm/yyyy</small>
           </div>
           <div class="form-field">
-            <label for="booking-time">Horário</label>
-            <input id="booking-time" name="horario" type="time" min="10:00" max="19:00" step="1800" required>
+            <label for="booking-time">Horário que pretende reservar</label>
+            <select id="booking-time" name="horario" required>
+              <option value="" selected disabled>Selecione um horário</option>
+              <option>10:00</option><option>10:30</option>
+              <option>11:00</option><option>11:30</option>
+              <option>12:00</option><option>12:30</option>
+              <option>13:00</option><option>13:30</option>
+              <option>14:00</option><option>14:30</option>
+              <option>15:00</option><option>15:30</option>
+              <option>16:00</option><option>16:30</option>
+              <option>17:00</option><option>17:30</option>
+              <option>18:00</option><option>18:30</option>
+              <option>19:00</option>
+            </select>
           </div>
           <div class="form-field">
             <label for="party-type">Tipo de festa que deseja</label>
@@ -110,7 +123,7 @@
           </div>
           <div class="form-field">
             <label for="booking-extras">Extras</label>
-            <textarea id="booking-extras" name="extras" rows="4" placeholder="Indique os extras pretendidos ou escreva: Não pretendo contratar extras." required></textarea>
+            <textarea id="booking-extras" name="extras" rows="4" placeholder="Indique os extras pretendidos (opcional)."></textarea>
           </div>
           <div class="form-confirm-card">
             <input id="confirm-rules" type="checkbox" name="confirmacao_regras" value="Confirmado" required>
@@ -119,7 +132,7 @@
             <span>antes de enviar o pedido.</span>
           </div>
           <button class="contact-submit" type="submit">Enviar pedido <span class="contact-submit-icon" aria-hidden="true">↗</span></button>
-          <p class="form-help" id="form-status" aria-live="polite">Ao enviar o formulário, o seu pedido será encaminhado para a Aldeia.</p>
+          <p class="form-help" id="form-status" aria-live="polite">O seu pedido será enviado diretamente para a Aldeia.</p>
         </form>
       </section>
     </main>
